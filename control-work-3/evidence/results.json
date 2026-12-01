@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-23",
+  "checks": [
+    "ПР7: 5 завершенных; после возврата в работу 4; активная кнопка aria-pressed=true.",
+    "ПР7: пустая выборка показывает заглушку.",
+    "ПР8 вариант 2: PATCH id=1 completed=false; GET completed=true; 5 → 4; после перезагрузки 4.",
+    "ПР8 браузер: создание 12 → 13, редактирование, удаление 13 → 12.",
+    "КР3: GET completed=true 200; POST title отсутствует/пробелы/число 400; валидный POST 201; сервер продолжает отвечать 200."
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/tasks?completed=true",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/categories",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/tasks?completed=true",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/categories",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5506/api/tasks/1",
+      "status": 200,
+      "body": "{\"completed\":false}"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/tasks?completed=true",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/categories",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/tasks?completed=true",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/categories",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/tasks",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/categories",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:5506/api/tasks",
+      "status": 201,
+      "body": "{\"title\":\"Проверка CRUD\",\"priority\":\"medium\",\"categoryId\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/tasks",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/categories",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5506/api/tasks/35",
+      "status": 200,
+      "body": "{\"title\":\"Проверка CRUD изменена\",\"priority\":\"medium\",\"categoryId\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/tasks",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/categories",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5506/api/tasks/35",
+      "status": 204,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/tasks",
+      "status": 200,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:5506/api/categories",
+      "status": 200,
+      "body": null
+    }
+  ],
+  "logs": [
+    "true 0",
+    "true 0",
+    "false 5",
+    "true 0",
+    "true 0",
+    "false 5",
+    "true 5",
+    "false 4",
+    "true 0",
+    "true 0",
+    "false 4",
+    "true 4",
+    "false 12",
+    "true 12",
+    "false 13",
+    "true 13",
+    "false 13",
+    "true 13",
+    "false 12"
+  ]
+}

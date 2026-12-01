@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>КР3 — проверка HTTP API</title>
+<style>body{font:18px system-ui;margin:32px;color:#172033}button{font:inherit;padding:10px;margin:8px}pre{font:16px Consolas,monospace;background:#f1f5f9;padding:20px;white-space:pre-wrap}h2{color:#164e63}</style>
+<h1>КР3 — проверка HTTP API</h1>
+<button id="get">GET выполненных задач</button><button id="post">POST с пустым названием</button>
+<p id="request"></p><h2 id="status"></h2><pre id="body">Выберите запрос</pre>
+<script>
+async function run(method, path, draft) {
+  document.querySelector('#request').textContent = method + ' ' + location.origin + path + (draft ? '\nТело: ' + JSON.stringify(draft) : '');
+  const response = await fetch(path, {method, ...(draft ? {headers:{'Content-Type':'application/json'},body:JSON.stringify(draft)} : {})});
+  document.querySelector('#status').textContent = response.status + ' ' + response.statusText;
+  const payload = await response.json();
+  // Компактные записи сохраняют все поля фактического JSON-ответа.
+  document.querySelector('#body').textContent = JSON.stringify(payload, null, 2)
+    .replace(/\{\n\s+"id":[\s\S]*?\n\s+\}/g, record => JSON.stringify(JSON.parse(record)));
+}
+document.querySelector('#get').onclick = () => run('GET','/api/tasks?completed=true');
+document.querySelector('#post').onclick = () => run('POST','/api/tasks',{title:'   ',priority:'medium',categoryId:1});
+</script></html>
