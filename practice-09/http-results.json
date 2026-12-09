@@ -25,6 +25,22 @@
   },
   {
     "method": "GET",
+    "url": "http://127.0.0.1:5515/api/tasks?priority=high",
+    "status": 200,
+    "allow": null,
+    "cors": "GET, HEAD, OPTIONS",
+    "body": "{\"data\":[{\"id\":4,\"title\":\"Подготовить модель задач\",\"completed\":false,\"priority\":\"high\",\"categoryId\":2},{\"id\":13,\"title\":\"Разобрать Promise\",\"completed\":false,\"priority\":\"high\",\"categoryId\":1},{\"id\":16,\"title\":\"Проверить учебный API\",\"completed\":true,\"priority\":\"high\",\"categoryId\":2},{\"id\":25,\"title\":\"Исправить обработку ошибок\",\"completed\":true,\"priority\":\"high\",\"categoryId\":2},{\"id\":34,\"title\":\"Провести рефакторинг клиента\",\"completed\":false,\"priority\":\"high\",\"categoryId\":2}],\"meta\":{\"total\":5,\"filters\":{\"completed\":null,\"priority\":\"high\",\"categoryId\":null,\"q\":\"\"}}}"
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:5515/api/tasks?priority=urgent",
+    "status": 400,
+    "allow": null,
+    "cors": "GET, HEAD, OPTIONS",
+    "body": "{\"error\":{\"code\":\"INVALID_QUERY\",\"message\":\"Некорректные параметры фильтрации.\"}}"
+  },
+  {
+    "method": "GET",
     "url": "http://127.0.0.1:5515/api/tasks?completed=true",
     "status": 200,
     "allow": null,
@@ -128,8 +144,11 @@
     "body": ""
   },
   {
-    "scenario": "После перезапуска",
+    "method": "GET",
+    "url": "http://127.0.0.1:5515/api/tasks",
     "status": 200,
-    "total": 12
+    "allow": null,
+    "cors": "GET, HEAD, OPTIONS",
+    "body": "{\"data\":[{\"id\":1,\"title\":\"Изучить функции\",\"completed\":true,\"priority\":\"medium\",\"categoryId\":1},{\"id\":4,\"title\":\"Подготовить модель задач\",\"completed\":false,\"priority\":\"high\",\"categoryId\":2},{\"id\":7,\"title\":\"Проверить методы массивов\",\"completed\":false,\"priority\":\"low\",\"categoryId\":1},{\"id\":10,\"title\":\"Оформить README\",\"completed\":true,\"priority\":\"medium\",\"categoryId\":3},{\"id\":13,\"title\":\"Разобрать Promise\",\"completed\":false,\"priority\":\"high\",\"categoryId\":1},{\"id\":16,\"title\":\"Проверить учебный API\",\"completed\":true,\"priority\":\"high\",\"categoryId\":2},{\"id\":19,\"title\":\"Описать контракт запросов\",\"completed\":false,\"priority\":\"medium\",\"categoryId\":3},{\"id\":22,\"title\":\"Подготовить демонстрацию\",\"completed\":false,\"priority\":\"low\",\"categoryId\":2},{\"id\":25,\"title\":\"Исправить обработку ошибок\",\"completed\":true,\"priority\":\"high\",\"categoryId\":2},{\"id\":28,\"title\":\"Добавить фильтры API\",\"completed\":false,\"priority\":\"medium\",\"categoryId\":2},{\"id\":31,\"title\":\"Сверить отчёт\",\"completed\":true,\"priority\":\"low\",\"categoryId\":3},{\"id\":34,\"title\":\"Провести рефакторинг клиента\",\"completed\":false,\"priority\":\"high\",\"categoryId\":2}],\"meta\":{\"total\":12,\"filters\":{\"completed\":null,\"priority\":null,\"categoryId\":null,\"q\":\"\"}}}"
   }
 ]

@@ -1,10 +1,10 @@
 # ПР9. Собственный HTTP API на Node.js и Express
 
-- Автор: Матушкин Леонид Федорович
+- Автор: Засимов Фёдор Петрович
 - Группа: ЭФБО-05-25
-- Вариант: 2
-- Окружение: Node.js v24.21.0 / npm 11.19.0
-- Проверено: 23.11.2026
+- Вариант: 3
+- Окружение: Node.js v26.13.1 / npm 11.20.0
+- Проверено: 09.12.2026
 - Коммит: после фиксации посмотреть `git log -1 --oneline`.
 
 ## Цель и результат
@@ -54,8 +54,8 @@ Task-service выполняет чистую выборку через filter (�
 
 | Полный URL | Статус | Фактический результат |
 |---|---|---|
-| http://127.0.0.1:5515/api/tasks?completed=true | 200 | id 1, 10, 16, 25, 31; total=5 |
-| http://127.0.0.1:5515/api/tasks?completed=True | 400 | INVALID_QUERY: допустимо только true/false |
+| http://127.0.0.1:5515/api/tasks?priority=high | 200 | id 4, 13, 16, 25, 34; total=5 |
+| http://127.0.0.1:5515/api/tasks?priority=urgent | 400 | INVALID_QUERY: допустимо только low/medium/high |
 | http://127.0.0.1:5515/api/tasks/1 | 200 | «Изучить функции», completed=true |
 | http://127.0.0.1:5515/api/tasks/2 | 404 | TASK_NOT_FOUND, details.id=2 |
 
@@ -73,6 +73,8 @@ Task-service выполняет чистую выборку через filter (�
 | GET | http://127.0.0.1:5515/api/health | 200 |
 | GET | http://127.0.0.1:5515/api/categories | 200 |
 | GET | http://127.0.0.1:5515/api/tasks | 200 |
+| GET | http://127.0.0.1:5515/api/tasks?priority=high | 200 |
+| GET | http://127.0.0.1:5515/api/tasks?priority=urgent | 400 |
 | GET | http://127.0.0.1:5515/api/tasks?completed=true | 200 |
 | GET | http://127.0.0.1:5515/api/tasks?completed=True | 400 |
 | GET | http://127.0.0.1:5515/api/tasks?q=notfound | 200 |
