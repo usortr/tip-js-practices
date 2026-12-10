@@ -7,7 +7,7 @@
 - Вариант: 3 (ограничение времени readiness-проверки, 503 при зависшем ping)
 - ОС: CachyOS (Linux, Arch-based), x86_64
 - Node.js / npm / Docker: v26.13.1 / 11.20.0 / 29.10.0 (compose v2)
-- Релизный коммит: «Add pr14» (`git log --oneline`)
+- Релизный коммит: «Add pr14» (f75ab01); итоговый проверенный коммит несёт тег `v1.0.0` (`git show v1.0.0`)
 - Тег: `v1.0.0` (аннотированный, на проверенном коммите)
 
 ## Назначение и возможности
@@ -100,13 +100,15 @@ npm run quality
 npm run release:check
 ```
 
-| Проверка      | Локально                                                                    | CI                          | Доказательство                                                     |
-| ------------- | --------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------ |
-| Format + lint | exit 0                                                                      | не выполнено (ожидает push) | «All matched files use Prettier code style!», ESLint без нарушений |
-| Unit + HTTP   | 56 pass, 0 fail/todo/skip                                                   | не выполнено (ожидает push) | вывод npm test                                                     |
-| Покрытие      | строки 95.97%, функции 94.81%, ветви 90.55% (пороги 85/85/75)               | не выполнено (ожидает push) | test:coverage, exit 0                                              |
-| PostgreSQL    | db:prepare + test:db pass 1 на отдельной базе tip_tasks_release             | не выполнено (ожидает push) | seed восстановлен в finally, pool закрыт                           |
-| Docker image  | Сборка успешна (tip-pr14:1.0.0, User=node); `--check` недоступен без buildx | не выполнено (ожидает push) | docker image inspect: User=node, NODE_ENV=production, без секретов |
+| Проверка      | Локально                                                                    | CI      | Доказательство                                                     |
+| ------------- | --------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------ |
+| Format + lint | exit 0                                                                      | success | «All matched files use Prettier code style!», ESLint без нарушений |
+| Unit + HTTP   | 56 pass, 0 fail/todo/skip                                                   | success | вывод npm test                                                     |
+| Покрытие      | строки 95.97%, функции 94.81%, ветви 90.48% (пороги 85/85/75)               | success | test:coverage, exit 0                                              |
+| PostgreSQL    | db:prepare + test:db pass 1 на отдельной базе tip_tasks_release             | success | seed восстановлен в finally, pool закрыт                           |
+| Docker image  | Сборка успешна (tip-pr14:1.0.0, User=node); `--check` недоступен без buildx | success | docker image inspect: User=node, NODE_ENV=production, без секретов |
+
+CI: workflow Quality, запуск https://github.com/usortr/tip-js-practices/actions/runs/48494255940 — job release-check завершён success: checkout, setup-node 24, npm ci, `npm run release:check` (изолированный PostgreSQL service), `docker build --tag tip-pr14:<sha> .` — все шаги успешны. Воркфлоу продублирован в корневой `.github/workflows/quality.yml` (GitHub Actions запускает воркфлоу только из корня репозитория); копия в `practice-14/.github/workflows/` сохранена для release:files.
 
 `release:check` локально: exit 0 — quality (56 pass, покрытие выше порогов) → db:prepare (схема и seed в пустой tip_tasks_release) → test:db (pass 1) → release:files (документы заполнены). CI-воркфлоу адаптирован к монорепозиторию: `defaults.run.working-directory: practice-14`, кэш npm по `practice-14/package-lock.json`; используется та же команда `npm run release:check`, отдельной облегчённой CI-команды нет.
 

@@ -2,10 +2,10 @@
 
 ## Паспорт
 
-- Коммит: «Add pr14» (`git log --oneline`, релизный коммит практики 14)
+- Коммит: «Add pr14» (f75ab01); итоговый проверенный коммит несёт тег `v1.0.0` (`git show v1.0.0`)
 - Тег: `v1.0.0`
 - Версия: `1.0.0` (package.json, RELEASE_VERSION, CHANGELOG и тег совпадают)
-- Время полного запуска: образ собирается заранее; `docker compose up -d` с готовым образом — около 10–20 с до readiness (фактическое значение фиксируется в отчёте после прогона)
+- Время полного запуска: образ собирается заранее; `docker compose up -d` с готовым образом — около 16 с до healthy обоих сервисов (фактический прогон 09.12.2026)
 
 ## План показа
 
@@ -26,7 +26,7 @@
 
 Если сеть недоступна или сборка долгая:
 
-1. Показать заранее сохранённые доказательства: ссылку на зелёный запуск GitHub Actions (workflow Quality), короткий вывод `npm test` (56 pass, 0 fail/todo/skip) и `npm run quality` (exit 0).
+1. Показать заранее сохранённые доказательства: ссылку на зелёный запуск GitHub Actions (workflow Quality, https://github.com/usortr/tip-js-practices/actions/runs/48494255940), короткий вывод `npm test` (56 pass, 0 fail/todo/skip) и `npm run quality` (exit 0).
 2. Запустить уже собранный образ без пересборки: `docker compose up -d` (без `--build`); при недоступности Docker — локальный `npm start` с PostgreSQL и `npm run smoke`.
 3. Повторить команды из README: `curl /health/live`, `curl /health/ready`, POST/GET/PATCH/DELETE, `docker compose logs --tail=50 api`.
 4. Постоянство показать локальным перезапуском API (SIGINT → `npm start`) и повторным GET созданной записи.
