@@ -16,7 +16,14 @@ export function createRouter(store, { enableDebugReset = false } = {}) {
     if (!(await store.ping())) {
       throw new Error('Некорректный ответ проверки БД.');
     }
-    res.json({ data: { status: 'ok', database: 'connected' } });
+    res.json({
+      data: {
+        status: 'ok',
+        database: 'connected',
+        uptimeSec: Math.round(process.uptime()),
+        memoryRssMb: Math.round(process.memoryUsage().rss / 1048576),
+      },
+    });
   });
 
   router.get('/categories', async (req, res) => {

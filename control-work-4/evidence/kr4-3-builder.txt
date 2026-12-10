@@ -1,0 +1,9 @@
+[debug] buildListTasksQuery({ completed: false })
+[debug] SQL text:
+SELECT 
+  id,
+  title,
+  completed,
+  priority,
+  category_id AS "categoryId" FROM public.tasks WHERE completed = $1 ORDER BY id
+[debug] values (плейсхолдеры $1...): [false]

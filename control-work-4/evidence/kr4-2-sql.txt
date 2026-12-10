@@ -1,0 +1,8 @@
+$ psql -h 127.0.0.1 -U tip_app -d tip_tasks -f control-work-4/checks/high-active.sql
+ id |            title             | completed | priority | category_id 
+----+------------------------------+-----------+----------+-------------
+  4 | Подготовить модель задач     | f         | high     |           2
+ 13 | Разобрать Promise            | f         | high     |           1
+ 34 | Провести рефакторинг клиента | f         | high     |           2
+(3 строки)
+

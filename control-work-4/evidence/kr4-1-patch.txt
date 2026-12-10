@@ -1,0 +1,19 @@
+$ curl -i -X PATCH http://127.0.0.1:5505/api/tasks/4 \
+    -H "Content-Type: application/json" -d '{"completed":true}'
+HTTP/1.1 200 OK
+access-control-allow-headers: Accept, Content-Type
+access-control-allow-methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+access-control-allow-origin: *
+access-control-expose-headers: Location
+cache-control: no-store
+connection: keep-alive
+content-length: 124
+content-type: application/json; charset=utf-8
+date: Thu, 10 Dec 2026 07:46:00 GMT
+keep-alive: timeout=5
+x-content-type-options: nosniff
+
+{"data":{"id":4,"title":"Подготовить модель задач","completed":true,"priority":"high","categoryId":2}}
+
+$ curl -s http://127.0.0.1:5505/api/tasks/4   # повторное чтение
+{"data":{"id":4,"title":"Подготовить модель задач","completed":true,"priority":"high","categoryId":2}}
